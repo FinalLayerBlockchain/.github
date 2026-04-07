@@ -18,10 +18,10 @@ Elliptic curve cryptography is broken by Shor's algorithm on a sufficiently powe
 
 [final-layer](https://github.com/FinalLayerBlockchain/final-layer) has the staking contract, architecture docs, gas benchmark results, and upgrade guides.
 
-[nearcore-pq](https://github.com/FinalLayerBlockchain/nearcore-pq) has the full node source — 2800+ files, all PQC changes applied, protocol v1003.
+[nearcore-pq](https://github.com/FinalLayerBlockchain/nearcore-pq) has the full node source — 2800+ files, all PQC changes applied, protocol v1004.
 
 [nearcore](https://github.com/FinalLayerBlockchain/nearcore) is an unmodified fork of NEAR Protocol kept as a reference base.
 
 ## Network
 
-Chain ID `final-layer-mainnet`, protocol v1003, 9 shards, ~1 second blocks, native token FLC.
+Chain ID `final-layer-mainnet`, protocol v1004, 9 shards, ~1 second blocks, native token FLC.
