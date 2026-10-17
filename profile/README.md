@@ -1,27 +1,40 @@
-# Final Layer Blockchain
+# Final Layer
 
-Final Layer is a fork of NEAR Protocol with post-quantum cryptography built in from the ground up. Ed25519 and secp256k1 are removed and replaced with three NIST-standardized schemes: FN-DSA (Falcon-512, FIPS 206), ML-DSA (Dilithium3, FIPS 204), and SLH-DSA (SPHINCS+-128, FIPS 205).
+Final Layer is a post-quantum EVM Layer 1. It is built on the BNB Smart Chain client (bsc-geth,
+a go-ethereum fork), and every signature that authorizes value or consensus is **ML-DSA-87**
+(NIST FIPS 204). No ECDSA, BLS or Ed25519 signature is accepted for transactions, block seals or
+system transactions, and accounts keep their address when they rotate to a new post-quantum key.
 
-## Why post-quantum?
-
-Elliptic curve cryptography is broken by Shor's algorithm on a sufficiently powerful quantum computer. NIST finalized its first post-quantum signature standards in 2024. Most blockchains haven't acted on this yet. Final Layer does.
-
-## Algorithms
-
-| Algorithm | Standard | Family | Sig size | Gas |
-|---|---|---|---|---|
-| FN-DSA (Falcon-512) | FIPS 206 | Lattice | 666 bytes | 1.4 TGas |
-| ML-DSA (Dilithium3) | FIPS 204 | Lattice | 3309 bytes | 3.0 TGas |
-| SLH-DSA (SPHINCS+-128) | FIPS 205 | Hash-based | ~8000 bytes | 8.0 TGas |
-
-## Repositories
-
-[final-layer](https://github.com/FinalLayerBlockchain/final-layer) has the staking contract, architecture docs, gas benchmark results, and upgrade guides.
-
-[nearcore-pq](https://github.com/FinalLayerBlockchain/nearcore-pq) has the full node source — 2800+ files, all PQC changes applied, protocol v1005.
-
-[nearcore](https://github.com/FinalLayerBlockchain/nearcore) is an unmodified fork of NEAR Protocol kept as a reference base.
+Final Layer earlier ran on java-tron and NEAR based codebases. Those networks are retired; the
+repositories below are the current chain.
 
 ## Network
 
-Chain ID `final-layer-mainnet`, protocol v1005, 9 shards, ~1 second blocks, native token FLC.
+| | |
+| --- | --- |
+| Chain ID | `20261012` |
+| Consensus | Parlia (PoSA) with ML-DSA-87 block seals |
+| Block time | 3 s |
+| Transactions | type `0x07`, ML-DSA-87 only |
+| Native coin | FL |
+
+## Repositories
+
+| Repository | What it is |
+| --- | --- |
+| [fl-node](https://github.com/FinalLayerBlockchain/fl-node) | Node client, forked from [bnb-chain/bsc](https://github.com/bnb-chain/bsc) |
+| [fl-genesis-contracts](https://github.com/FinalLayerBlockchain/fl-genesis-contracts) | System contracts: staking, validator set, governance, slashing |
+| [fl-network](https://github.com/FinalLayerBlockchain/fl-network) | Mainnet genesis, Docker image, node units, devnet scripts |
+| [fl-wallet](https://github.com/FinalLayerBlockchain/fl-wallet) | ML-DSA-87 browser extension and web wallet |
+| [fl-explorer](https://github.com/FinalLayerBlockchain/fl-explorer) | Block explorer |
+| [finalswap-contracts](https://github.com/FinalLayerBlockchain/finalswap-contracts) | FinalSwap, the Uniswap V2 deployment |
+
+## For auditors
+
+Start with [fl-node/docs/FINAL-LAYER-CHANGES.md](https://github.com/FinalLayerBlockchain/fl-node/blob/master/docs/FINAL-LAYER-CHANGES.md)
+and [fl-genesis-contracts/docs/FINAL-LAYER-CHANGES.md](https://github.com/FinalLayerBlockchain/fl-genesis-contracts/blob/master/docs/FINAL-LAYER-CHANGES.md).
+Both forks begin with an unmodified upstream snapshot as their first commit, so the full Final
+Layer delta is one `git diff`. Each repository has a `SECURITY.md` with its scope; report
+vulnerabilities privately through **Security → Report a vulnerability** on the affected repository.
+
+Website: [finallayerblockchain.com](https://finallayerblockchain.com)
